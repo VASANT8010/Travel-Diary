@@ -28,9 +28,16 @@ dotenv.config();
 
 const app = express();
 
-app.use(cors({
-  origin: "https://travel-diary-assignment-1.onrender.com",
-}));
+
+app.use(
+  cors({
+    origin: [
+      "http://localhost:5173",
+      "https://travel-diary-assignment-1.onrender.com",
+    ],
+    credentials: true,
+  })
+);
 
 app.use(express.json());
 
@@ -42,15 +49,16 @@ const client = new ImageKit({
   urlEndpoint: process.env.IMAGEKIT_URL_ENDPOINT,
 });
 
+
+
+
 app.get("/", getHome);
 
 app.get("/auth", (req, res) => {
-
   const authenticationParameters =
     client.helper.getAuthenticationParameters();
 
   res.send(authenticationParameters);
-
 });
 
 app.get("/health", getHealth);
@@ -79,10 +87,10 @@ app.get("/user", checkJWT, getUser);
 
 app.put("/user", checkJWT, updateUser);
 
-app.listen(PORT, async () => {
 
+
+app.listen(PORT, async () => {
   console.log(`Server running on port ${PORT}`);
 
   await connectDB();
-
 });
