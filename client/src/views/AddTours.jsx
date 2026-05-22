@@ -40,12 +40,13 @@ function NewTour() {
 
   const fileInputRef = useRef();
 
+
   const authenticator = async () => {
 
     try {
 
       const response = await fetch(
-        "http://localhost:8080/auth"
+        "https://travel-diary-assignment-server.onrender.com/auth"
       );
 
       if (!response.ok) {
