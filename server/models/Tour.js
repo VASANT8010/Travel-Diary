@@ -33,6 +33,6 @@ const tourSchema = new mongoose.Schema({
  {timestamps: true}
 );
 
-const tour = mongoose.model("tour", tourSchema);
+const tour = mongoose.model("Tour", tourSchema);
 
 export default tour;

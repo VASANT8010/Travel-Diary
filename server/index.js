@@ -54,11 +54,11 @@ const client = new ImageKit({
 
 app.get("/", getHome);
 
-app.get("/auth", (req, res) => {
+app.get("/auth", checkJWT, (req, res) => {
   const authenticationParameters =
     client.helper.getAuthenticationParameters();
 
-  res.send(authenticationParameters);
+  res.send({ ...authenticationParameters, publicKey: process.env.IMAGEKIT_PUBLIC_KEY });
 });
 
 app.get("/health", getHealth);
@@ -88,6 +88,12 @@ app.get("/user", checkJWT, getUser);
 app.put("/user", checkJWT, updateUser);
 
 
+
+// Catch unexpected errors and reply with JSON
+app.use((err, req, res, next) => {
+  console.error(err);
+  res.status(err.status || 500).json({ success: false, message: "Something went wrong" });
+});
 
 app.listen(PORT, async () => {
   console.log(`Server running on port ${PORT}`);

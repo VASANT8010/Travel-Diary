@@ -53,7 +53,7 @@ const updateUser =async (req, res) => {
     const updateFields = {};
     if (name) updateFields.name = name;
     if (email) updateFields.email = email;
-    if (mobile) updateFields.phone = mobile;
+    if (mobile) updateFields.mobile = mobile;
     if (city) updateFields.city = city;
     if (country) updateFields.country = country;
     if (profilePhoto) updateFields.profilePhoto = profilePhoto;

@@ -93,7 +93,9 @@ function EditTour() {
 
     try {
 
-      const response = await fetch(`${API_URL}/auth`);
+      const response = await fetch(`${API_URL}/auth`, {
+        headers: { Authorization: `Bearer ${getuserJwtToken()}` },
+      });
 
       if (!response.ok) {
         throw new Error("Authentication failed");
