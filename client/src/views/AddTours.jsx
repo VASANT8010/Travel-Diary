@@ -45,9 +45,9 @@ function NewTour() {
 
     try {
 
-      const response = await fetch(
-        "https://travel-diary-assignment-server.onrender.com/auth"
-      );
+      const response = await fetch(`${API_URL}/auth`, {
+        headers: { Authorization: `Bearer ${getuserJwtToken()}` },
+      });
 
       if (!response.ok) {
 
@@ -100,8 +100,7 @@ function NewTour() {
           fileName:
             file.name,
 
-          publicKey:
-            "public_lqOcFsn2armPiT7WxUVBW26UwAE=",
+          publicKey: authParams.publicKey,
 
           token,
           expire,

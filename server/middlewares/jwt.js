@@ -11,7 +11,7 @@ const checkJWT = (req, res, next) => {
     req.user = decoded;
     next();
   } catch (err) {
-    return res.json({
+    return res.status(401).json({
       success: false,
       message: "JWT Expired",
       data: null
