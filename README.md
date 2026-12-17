@@ -64,7 +64,11 @@ Open http://localhost:5173
 ### Profile
 ![Travel Diary profile page](screenshots/profile.png)
 
-A public deployment link can be added here after deployment.
+### Public deployment
+
+- **Application:** https://travel-diary-assignment-1.onrender.com/
+- **Backend API:** https://travel-diary-assignment-server.onrender.com/
+- **API health:** https://travel-diary-assignment-server.onrender.com/health
 
 ## Testing
 Run `npm test` inside `server`. Six tests cover input validation, the token check, trip ownership and saving cities. They use fake database calls, so end-to-end flows need manual testing.
