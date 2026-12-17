@@ -48,14 +48,23 @@ npm run dev
 Open http://localhost:5173
 
 ## Screenshots and demonstration
-The application includes login and registration, a trip dashboard, trip creation and editing, favourites, and profile views. Add screenshots to the `screenshots/` folder before submission and show the main workflows below.
 
-- Login and registration
-- Dashboard and trip list
-- Add and edit trip
-- Profile and wishlist
+### Home
+![Travel Diary home page](screenshots/home.png)
 
-A public demonstration link can be added here after deployment.
+### Login
+![Travel Diary login page](screenshots/login.png)
+
+### Dashboard
+![Travel Diary dashboard](screenshots/dashboard.png)
+
+### Add trip
+![Travel Diary add trip page](screenshots/add-trip.png)
+
+### Profile
+![Travel Diary profile page](screenshots/profile.png)
+
+A public deployment link can be added here after deployment.
 
 ## Testing
 Run `npm test` inside `server`. Six tests cover input validation, the token check, trip ownership and saving cities. They use fake database calls, so end-to-end flows need manual testing.
