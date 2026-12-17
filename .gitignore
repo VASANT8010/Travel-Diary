@@ -1,17 +1,12 @@
-# Environment variables
+node_modules/
 .env
 .env.*
 !.env.example
 
-# Dependencies
-node_modules/
-**/node_modules/
-
-# Build output
+.vite/
 dist/
+build/
+coverage/
 
-# Editor and accidental npm files
 .vscode/
-package-lock.json
-
-
+*.log

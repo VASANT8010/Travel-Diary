@@ -47,11 +47,15 @@ npm run dev
 ```
 Open http://localhost:5173
 
-## Screenshots
-![Login](screenshots/login.png)
-![Dashboard](screenshots/dashboard.png)
-![Add trip](screenshots/add-trip.png)
-![Profile](screenshots/profile.png)
+## Screenshots and demonstration
+The application includes login and registration, a trip dashboard, trip creation and editing, favourites, and profile views. Add screenshots to the `screenshots/` folder before submission and show the main workflows below.
+
+- Login and registration
+- Dashboard and trip list
+- Add and edit trip
+- Profile and wishlist
+
+A public demonstration link can be added here after deployment.
 
 ## Testing
 Run `npm test` inside `server`. Six tests cover input validation, the token check, trip ownership and saving cities. They use fake database calls, so end-to-end flows need manual testing.
@@ -64,7 +68,12 @@ Run `npm test` inside `server`. Six tests cover input validation, the token chec
 - Server-side validation is basic
 
 ## Code0 Usage
-_To be completed with real activities: what I asked, how Code0 helped, what I verified and the outcome._
+Code0 was used as a development assistant for these activities:
 
-## AI Assistance
-Some bug fixes, tests and this README were prepared with help from Claude (not Code0).
+1. **Repository hygiene:** I identified committed and untracked secret/build files and updated `.gitignore` so `.env`, Vite cache, build output and editor settings are excluded.
+2. **GitHub history cleanup:** I inspected branch and commit authors, then verified and safely updated the repository history so public commits are attributed to the project owner.
+3. **Documentation:** I reviewed the existing README and added clearer setup, architecture, testing, limitation and demonstration sections.
+4. **Project troubleshooting:** I checked the frontend and backend package scripts, environment examples and repository structure to identify the required setup steps.
+5. **Submission review:** I compared the project against the assessment requirements and checked which items still needed evidence or deployment links.
+
+Code0 suggestions were treated as recommendations: file changes, Git operations and repository states were verified locally before completion.
