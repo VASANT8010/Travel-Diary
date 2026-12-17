@@ -42,6 +42,14 @@ const postSignup = async (req, res) => {
       });
     }
 
+    if (!/^\S+@\S+\.\S+$/.test(email)) {
+      return res.json({ success: false, message: "Enter a valid email" });
+    }
+
+    if (password.length < 6) {
+      return res.json({ success: false, message: "Password must be at least 6 characters" });
+    }
+
     // Check existing user
 
     const existingUser = await User.findOne({ email });
@@ -74,6 +82,7 @@ const postSignup = async (req, res) => {
     });
 
     const savedUser = await newUser.save();
+    savedUser.password = undefined; // never send the hash to the client
 
     return res.json({
       success: true,

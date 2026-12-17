@@ -1,6 +1,7 @@
 import Tour from "../models/Tour.js";
 import dotenv from "dotenv";
 import User from "../models/user.js";
+import mongoose from "mongoose";
 
 dotenv.config();
 
@@ -18,6 +19,10 @@ const getTours = async (req, res) => {
 
 const postTour = async (req, res) => {
   const { title, description, cities, startDate, endDate, photos, userId } = req.body;
+
+  if (startDate && endDate && new Date(endDate) < new Date(startDate)) {
+    return res.status(400).json({ success: false, message: "End date cannot be before start date" });
+  }
 
   const newTour = new Tour({
     title,
@@ -52,6 +57,9 @@ const putTours = async (req, res) => {
   const userId = user.id;
   const { id } = req.params;
 
+  if (!mongoose.isValidObjectId(id)) {
+    return res.status(400).json({ success: false, message: "Invalid tour id", data: null });
+  }
   const tour = await Tour.findById(id);
   if (!tour) {
     return res.json({
@@ -67,14 +75,20 @@ const putTours = async (req, res) => {
       data: null
     })
   }
-  const { title, description, startDate, endDate, photos, cites } = req.body;
+  const { title, description, startDate, endDate, photos, cities } = req.body;
+  if (!title?.trim() || !description?.trim()) {
+    return res.status(400).json({ success: false, message: "Title and description are required" });
+  }
+  if (startDate && endDate && new Date(endDate) < new Date(startDate)) {
+    return res.status(400).json({ success: false, message: "End date cannot be before start date" });
+  }
   await Tour.updateOne({ _id: id }, {
     title,
     description,
     startDate,
     endDate,
     photos,
-    cites
+    cities
   });
   const updatedTour = await Tour.findById(id);
 
@@ -89,7 +103,11 @@ const putTours = async (req, res) => {
 const getTourById = async (req, res) => {
   const { id } = req.params;
 
-  const tour = await Tour.findById(id).populate("user", "-password");
+  if (!mongoose.isValidObjectId(id)) {
+    return res.status(400).json({ success: false, message: "Invalid tour id", data: null });
+  }
+
+  const tour = await Tour.findOne({ _id: id, user: req.user.id }).populate("user", "-password");
 
   if (!tour) {
     return res.json({
@@ -141,6 +159,12 @@ const deleteTour = async (req, res) => {
 const addToWishlist = async (req, res) => {
   try {
     const user = await User.findById(req.user.id);
+
+    const ownTour = mongoose.isValidObjectId(req.params.id) &&
+      await Tour.exists({ _id: req.params.id, user: req.user.id });
+    if (!ownTour) {
+      return res.status(404).json({ success: false, message: "Tour not found" });
+    }
 
     if (!user.wishlist.includes(req.params.id)) {
       user.wishlist.push(req.params.id);
